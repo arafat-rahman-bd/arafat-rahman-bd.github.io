@@ -137,7 +137,6 @@ h1{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:clamp(
       </div>
       <p class="mail">𝙰𝚛𝚊𝚏𝚊𝚝 𝚁𝚊𝚑𝚖𝚊𝚗</p>
       <div class="more">
-        <button class="mini" id="b-share" type="button" data-bn="শেয়ার" data-en="Share">শেয়ার</button>
         <button class="mini" id="b-qr" type="button" data-bn="QR কোড" data-en="QR code">QR কোড</button>
         <button class="mini" id="b-card" type="button" data-bn="ভিজিটিং কার্ড" data-en="Visiting card">ভিজিটিং কার্ড</button>
       </div>
@@ -326,11 +325,6 @@ function close(){md.hidden=true;window.__modal=false;mb.innerHTML='';if(last)las
 document.getElementById('mx').onclick=close;
 md.addEventListener('click',function(e){if(e.target===md)close();});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&!md.hidden)close();});
-var bs=document.getElementById('b-share');
-bs.onclick=function(){last=bs;
-  if(navigator.share){navigator.share({title:'Arafat Rahman',url:URL_}).catch(function(){});return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL_).then(function(){var o=bs.textContent;bs.textContent=tx('copied');setTimeout(function(){bs.textContent=o;},1800);},function(){open('<p class="cap">'+URL_+'</p>');});return;}
-  open('<p class="cap">'+URL_+'</p>');};
 var bq=document.getElementById('b-qr');
 bq.onclick=function(){last=bq;
   if(!window.qrcode){open('<p class="cap">'+URL_+'</p>');return;}
