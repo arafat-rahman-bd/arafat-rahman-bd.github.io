@@ -325,18 +325,18 @@ function init(){
 
   addEventListener('pointermove',function(e){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;});
   var touchy=matchMedia('(hover:none)').matches&&typeof DeviceOrientationEvent!=='undefined',gOn=false;
-  function onOri(e){if(e.gamma==null||e.beta==null)return;mx=Math.max(-1,Math.min(1,e.gamma/25));my=Math.max(-1,Math.min(1,(e.beta-50)/25));}
+  var baseG=null;function onOri(e){if(e.gamma==null||e.beta==null)return;if(baseG===null)baseG=e.gamma;mx=Math.max(-1,Math.min(1,(e.gamma-baseG)/16));my=Math.max(-1,Math.min(1,(e.beta-50)/25));}
   function askGyro(){if(gOn||!touchy)return;
     if(typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(s){if(s==='granted'){gOn=true;addEventListener('deviceorientation',onOri);}}).catch(function(){});}
     else{gOn=true;addEventListener('deviceorientation',onOri);}}
   if(touchy&&typeof DeviceOrientationEvent.requestPermission!=='function')askGyro();
-  host.addEventListener('click',askGyro);
+  host.addEventListener('click',askGyro);addEventListener('pointerdown',askGyro,{once:true});
 
   function ease(k){return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;}
   (function loop(now){
     var t=(now-t0)/1000,k=still?1:Math.min(Math.max(t/1.0,0),1),e=1-Math.pow(1-k,4);
     cx+=(mx-cx)*.06;cy+=(my-cy)*.06;
-    g.position.x=still?0:cx*.45;g.position.y=-2.2*(1-e)+(still?0:Math.sin(t*.9)*.05);
+    g.position.x=still?0:cx*.85;g.position.y=-2.2*(1-e)+(still?0:Math.sin(t*.9)*.05);
     g.rotation.y=(1-e)*.8+cx*.35+(still?0:Math.sin(t*.6)*.05);
     g.rotation.x=cy*.22;g.scale.setScalar(.85+.15*e);
     if(anim){var q=(now-anim.t0)/800;if(q>=1)finish();else{pos=anim.from+(anim.to-anim.from)*ease(q);place();}}
